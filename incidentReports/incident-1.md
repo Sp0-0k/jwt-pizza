@@ -2,7 +2,7 @@
 
 ## Summary
 
-Between the hour of 9:10 MST and 9:19 MST on December 2nd 2026, 33 users encountered failures in purchasing pizzas. The event was triggered by an outage at the main Pizza Factory at 9:10 MST originally triggered by the start of chaos testing requested the previous evening. The outage prevented any pizza's from being created thus timing out all purchase attempts. The event was detected by Grafana. The team started working on the event by reviewing the system logs and folloing the resolve chaos link found the in response bodies of purchase requests. 
+Between the hour of 9:10 MST and 9:19 MST on December 2nd 2026, 33 users encountered failures in purchasing pizzas. The event was triggered by an outage at the main Pizza Factory at 9:10 MST originally triggered by the start of chaos testing requested the previous evening. The outage prevented any pizzas from being created, thus timing out all purchase attempts. The event was detected by Grafana. The team started working on the event by reviewing the system logs and following the resolve chaos link found in the response bodies of purchase requests.
 
 ## Detection
 
@@ -12,7 +12,7 @@ A SMS alert system will be set up by Lee Jensen so that Kirk will notice the ale
 
 ## Impact
 
-For 9 minutes between 16:10 UTC and 16:19 UTC on {12/02/26}, our users experienced failures when trying to order pizzas.
+For 9 minutes between 16:10 UTC and 16:19 UTC on December 2nd 2026, our users experienced failures when trying to order pizzas.
 
 This incident affected 33 customers (100% of purchases), who experienced a long delay after attempting to purchase a pizza followed by a timeout failure.
 
@@ -21,7 +21,7 @@ This incident affected 33 customers (100% of purchases), who experienced a long 
 
 All times are UTC.
 
-- _6:15_ - Chaos testing requetsed from the pizza factory
+- _6:15_ - Chaos testing requested from the pizza factory
 - _16:10_ - Pizza factory outage began
 - _16:10_ - First pizza order failure
 - _16:11_ - Grafana alert email sent
@@ -33,19 +33,19 @@ All times are UTC.
 
 ## Response
 
-After receiving a page at 16:11 UTC, Kirk came online at 16:17 UTC in Grafana. The reviewed the error logs to diagnose the issue 
+After receiving a page at 16:11 UTC, Kirk came online at 16:17 UTC in Grafana. He reviewed the error logs to diagnose the issue.
 
 ## Root cause
 
-A chaos test resulted in an outage in the third-party pizza factory, due to no queueing to the factory and expected instant delivery purchase requests timed out causing the delay of purchases.
+A chaos test caused an outage at the third-party pizza factory because purchase requests had no queueing and expected instant delivery, causing purchase timeouts and delays.
 
 ## Resolution
 
-Service as restored by accessing the end chaos testing link which nearly imediately restored pizza factory functionality and allowed purchases to complete.
+Service was restored by accessing the end chaos testing link, which nearly immediately restored pizza factory functionality and allowed purchases to complete.
 
 ## Prevention
 
-While not preventative, having a proper error message that displays to users on the order page when the pizza factory is down may aid users in knowing why things are down. Further, having a system in place to temporarily disable purcahses may mitigate user frustration with the outage.
+While not preventative, having a proper error message that displays to users on the order page when the pizza factory is down may aid users in knowing why things are down. Further, having a system in place to temporarily disable purchases may mitigate user frustration with the outage.
 
 ## Action items
 
