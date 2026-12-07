@@ -32,7 +32,7 @@ test('home page', async ({ page }) => {
 async function basicInit(page: Page) {
   let loggedInUser: User | undefined;
   const validUsers: Record<string, User> = { 'd@jwt.com': { id: '3', name: 'Kai Chen', email: 'd@jwt.com', password: 'a', roles: [{ role: Role.Diner }] },
-    'a@jwt.com': { id: '1', name: 'Admin User', email: 'a@jwt.com', password: 'admin', roles: [{ role: Role.Admin }] },
+    'admin@jwt.com': { id: '1', name: 'Admin User', email: 'admin@jwt.com', password: 'adminpw', roles: [{ role: Role.Admin }] },
     'f@jwt.com': { id: '5', name: 'Fran Chisee', email: 'f@jwt.com', password: 'f', roles: [{ role: Role.Franchisee }] },
   };
 
@@ -199,7 +199,7 @@ async function adminInit(page: Page) {
   await page.route(/\/api\/user\?/, async (route) => {
     await route.fulfill({ json: { users: [{ id: 3, name: 'Dee Diner', email: 'd@jwt.com', roles: [{ role: Role.Diner }] }], more: false } });
   });
-  await loginAs(page, 'a@jwt.com', 'admin');
+  await loginAs(page, 'admin@jwt.com', 'adminpw');
   await page.getByRole('link', { name: 'Admin' }).click();
 }
 

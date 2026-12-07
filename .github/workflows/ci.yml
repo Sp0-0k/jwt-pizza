@@ -16,7 +16,7 @@ jobs:
       version: ${{ steps.set_version.outputs.version }}
     services:
       # The Playwright tests run against a real backend. MYSQL_DATABASE is deliberately not set: the backend
-      # creates the database itself, and only does that (and seeds the default admin a@jwt.com) when it is missing.
+      # creates the database itself, and only does that (and seeds the admin from defaultAdmin below) when it is missing.
       mysql:
         image: mysql:8.0.29
         env:
@@ -64,6 +64,7 @@ jobs:
           cat > src/config.js <<EOF
           module.exports = {
             jwtSecret: '$(openssl rand -hex 32)',
+            defaultAdmin: { name: '常用名字', email: 'admin@jwt.com', password: 'adminpw' },
             db: {
               connection: {
                 host: '127.0.0.1',
@@ -83,7 +84,7 @@ jobs:
           nohup node src/index.js > ../backend.log 2>&1 &
           # wait until the backend is up and the default admin has been seeded
           for i in $(seq 1 30); do
-            if curl -sf -X PUT localhost:3000/api/auth -H 'Content-Type: application/json' -d '{"email":"a@jwt.com","password":"admin"}' > /dev/null; then
+            if curl -sf -X PUT localhost:3000/api/auth -H 'Content-Type: application/json' -d '{"email":"admin@jwt.com","password":"adminpw"}' > /dev/null; then
               exit 0
             fi
             sleep 2
