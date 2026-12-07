@@ -115,7 +115,7 @@ interface PizzaService {
   createStore(franchise: Franchise, store: Store): Promise<Store>;
   closeStore(franchise: Franchise, store: Store): Promise<null>;
   docs(docType: string): Promise<Endpoints>;
-  updateUser(user: User): Promise<User>;
+  updateUser(user: User, currentPassword?: string): Promise<User>;
   getUsers(page: number, limit: number, nameFilter: string): Promise<UserList>;
   deleteUser(user: User): Promise<void>;
 }

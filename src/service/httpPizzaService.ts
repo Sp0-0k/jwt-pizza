@@ -121,9 +121,12 @@ class HttpPizzaService implements PizzaService {
     }
     return this.callEndpoint(`/api/docs`);
   }
-  async updateUser(updatedUser: User): Promise<User> {
-    const { user, token } = await this.callEndpoint(`/api/user/${updatedUser.id}`, 'PUT', updatedUser);
-    localStorage.setItem('token', token);
+  async updateUser(updatedUser: User, currentPassword?: string): Promise<User> {
+    const { user, token } = await this.callEndpoint(`/api/user/${updatedUser.id}`, 'PUT', { ...updatedUser, currentPassword });
+    // Only the user's own update returns a new token (an admin editing someone else keeps their session).
+    if (token) {
+      localStorage.setItem('token', token);
+    }
     return Promise.resolve(user);
   }
 

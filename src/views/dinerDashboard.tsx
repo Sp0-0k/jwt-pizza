@@ -18,6 +18,7 @@ export default function DinerDashboard(props: Props) {
   const nameRef = React.useRef<HTMLInputElement>(null);
   const emailRef = React.useRef<HTMLInputElement>(null);
   const passwordRef = React.useRef<HTMLInputElement>(null);
+  const currentPasswordRef = React.useRef<HTMLInputElement>(null);
 
   React.useEffect(() => {
     (async () => {
@@ -45,7 +46,7 @@ async function updateUser() {
     roles: user.roles,
   };
 
-  await pizzaService.updateUser(updatedUser);
+  await pizzaService.updateUser(updatedUser, currentPasswordRef.current?.value || undefined);
 
   props.setUser(updatedUser);
   setTimeout(() => {
@@ -140,7 +141,9 @@ async function updateUser() {
   <div className="font-semibold">email:</div>
   <input type="email" className="col-span-4 border border-gray-300 rounded-md p-1" defaultValue={user.email} ref={emailRef} />
   <div className="font-semibold">password:</div>
-  <input id="password" type="text" className="col-span-4 border border-gray-300 rounded-md p-1" defaultValue="" ref={passwordRef} />
+  <input id="password" type="password" autoComplete="new-password" className="col-span-4 border border-gray-300 rounded-md p-1" defaultValue="" ref={passwordRef} />
+  <div className="font-semibold">current password:</div>
+  <input id="currentPassword" type="password" autoComplete="current-password" placeholder="required to change email or password" className="col-span-4 border border-gray-300 rounded-md p-1" defaultValue="" ref={currentPasswordRef} />
 </div>
       </div>
       <div className="flex justify-end items-center gap-x-2 py-3 px-4 border-t  bg-slate-200 rounded-b-xl">
