@@ -53,6 +53,7 @@ test('updatePassword', async ({ page }) => {
   await page.getByRole('button', { name: 'Edit' }).click();
   await expect(page.locator('h3')).toContainText('Edit user');
   await page.locator('#password').fill('newpassword');
+  await page.locator('#currentPassword').fill('diner');
   // preline ignores a close that arrives before the open transition has finished
   await expect(page.locator('#hs-jwt-modal')).toHaveClass(/opened/);
   await page.getByRole('button', { name: 'Update' }).click();
@@ -86,6 +87,7 @@ test('updateEmail', async ({ page }) => {
   await page.getByRole('button', { name: 'Edit' }).click();
   await expect(page.locator('h3')).toContainText('Edit user');
   await page.getByRole('textbox').nth(1).fill(newEmail);
+  await page.locator('#currentPassword').fill('diner');
   // preline ignores a close that arrives before the open transition has finished
   await expect(page.locator('#hs-jwt-modal')).toHaveClass(/opened/);
   await page.getByRole('button', { name: 'Update' }).click();
