@@ -31,8 +31,9 @@ export default function Menu() {
   function checkout(event: React.FormEvent) {
     event.preventDefault();
     if (selectedStore && order.items.length > 0) {
-      order.storeId = selectedStore;
-      order.franchiseId = storeMap[selectedStore].franchise.id;
+      // <select> values are strings, but the service requires integer ids.
+      order.storeId = Number(selectedStore);
+      order.franchiseId = Number(storeMap[selectedStore].franchise.id);
       navigate('/payment', { state: { order: order } });
     }
   }
